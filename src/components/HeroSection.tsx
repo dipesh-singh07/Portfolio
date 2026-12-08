@@ -107,6 +107,7 @@ export default function HeroSection({
           <div className="mt-7 flex flex-wrap items-center gap-3.5">
             <button
               type="button"
+              data-magnetic
               onClick={onExploreWork}
               className="group inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-[#C8A27A] text-[#0D1114] font-medium text-xs sm:text-sm tracking-wide hover:bg-[#D7E26A] transition-colors"
             >
@@ -115,6 +116,7 @@ export default function HeroSection({
             </button>
 
             <a
+              data-magnetic
               href={PORTFOLIO_DATA.profile.resumeUrl}
               target="_blank"
               rel="noreferrer"

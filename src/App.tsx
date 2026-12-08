@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import Preloader from './components/Preloader';
+import ArchitecturalCursor from './components/ArchitecturalCursor';
 import FloatingPillNav from './components/FloatingPillNav';
 import HeroSection from './components/HeroSection';
 import ManifestoSection from './components/ManifestoSection';
@@ -96,6 +97,7 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen bg-[#0D1114] text-[#F6F3EC]">
+      <ArchitecturalCursor reducedMotion={reducedMotion} />
       <Preloader reducedMotion={reducedMotion} onComplete={() => setReady(true)} />
       <FloatingPillNav
         onNavigate={scrollToSection}

@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { PointerEvent, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ArrowUpRight, ChevronDown, ExternalLink, Github, Layers } from 'lucide-react';
 import { PORTFOLIO_DATA, ProjectItem } from '../data/portfolioData';
+import { useSpotlight } from '../hooks/useSpotlight';
 
 interface ProjectShowcaseSectionProps {
   onSelectCaseStudy: (project: ProjectItem) => void;
@@ -20,6 +21,22 @@ export default function ProjectShowcaseSection({
   const [viewMode, setViewMode] = useState<'plate' | 'screenshots' | 'architecture'>('screenshots');
   const [shotIndex, setShotIndex] = useState(0);
   const stageRef = useRef<HTMLDivElement>(null);
+  const stageCardRef = useRef<HTMLDivElement>(null);
+  const { onPointerMove: onSpotlightMove } = useSpotlight();
+
+  const handleStageMove = (e: PointerEvent<HTMLDivElement>) => {
+    onSpotlightMove(e);
+    if (reducedMotion || !stageCardRef.current) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const nx = (e.clientX - rect.left) / Math.max(rect.width, 1) - 0.5;
+    const ny = (e.clientY - rect.top) / Math.max(rect.height, 1) - 0.5;
+    stageCardRef.current.style.transform = `perspective(1200px) rotateY(${(nx * 3.2).toFixed(2)}deg) rotateX(${(-ny * 2.6).toFixed(2)}deg)`;
+  };
+
+  const handleStageLeave = () => {
+    if (!stageCardRef.current) return;
+    stageCardRef.current.style.transform = 'perspective(1200px) rotateY(0deg) rotateX(0deg)';
+  };
 
   const activeProject =
     projects.find((p) => p.id === activeId) || projects[0] || PORTFOLIO_DATA.projects[0];
@@ -107,21 +124,24 @@ export default function ProjectShowcaseSection({
                   <button
                     key={proj.id}
                     type="button"
+                    data-cursor-label={isActive ? 'ACTIVE' : 'SELECT'}
                     onClick={() => setActiveId(proj.id)}
                     className="w-full text-left py-3.5 flex items-center justify-between group transition-all"
                   >
-                    <div className="flex items-center gap-4">
+                    <div className="flex items-center gap-4 transition-transform duration-300 ease-out group-hover:translate-x-1.5">
                       <span
-                        className={`w-[2.5px] h-8 transition-all ${
-                          isActive ? 'bg-[#181C19] scale-y-100' : 'bg-transparent scale-y-0'
+                        className={`w-[2.5px] h-8 transition-all duration-300 ${
+                          isActive
+                            ? 'bg-[#181C19] scale-y-100'
+                            : 'bg-[#9C7B52]/55 scale-y-0 group-hover:scale-y-75'
                         }`}
                       />
                       <div>
                         <div
-                          className={`font-serif text-3xl xl:text-[2.25rem] leading-none transition-colors ${
+                          className={`font-serif text-3xl xl:text-[2.25rem] leading-none transition-colors duration-300 ${
                             isActive
                               ? 'italic text-[#181C19]'
-                              : 'text-[#A2937A] group-hover:text-[#58534A]'
+                              : 'text-[#A2937A] group-hover:text-[#181C19]'
                           }`}
                         >
                           {proj.title}
@@ -138,8 +158,10 @@ export default function ProjectShowcaseSection({
                     </div>
 
                     <ArrowUpRight
-                      className={`w-4 h-4 transition-all ${
-                        isActive ? 'text-[#181C19] opacity-100' : 'opacity-0 group-hover:opacity-60'
+                      className={`w-4 h-4 transition-all duration-300 ${
+                        isActive
+                          ? 'text-[#181C19] opacity-100'
+                          : 'opacity-0 -translate-x-1 group-hover:opacity-75 group-hover:translate-x-0 group-hover:text-[#9C7B52]'
                       }`}
                     />
                   </button>
@@ -164,6 +186,7 @@ export default function ProjectShowcaseSection({
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <button
                   type="button"
+                  data-magnetic
                   onClick={() => onSelectCaseStudy(activeProject)}
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#181C19] text-[#F6F3EC] micro-kicker text-[11px] hover:bg-[#242E25] transition-colors"
                 >
@@ -193,7 +216,13 @@ export default function ProjectShowcaseSection({
           </div>
 
           {/* Right Authentic Visual Stage */}
-          <div className="col-span-7 bg-[#121619] text-[#F6F3EC] rounded-2xl p-6 border border-[#181C19]/15 shadow-[0_30px_70px_rgba(24,28,25,0.18)]">
+          <div
+            ref={stageCardRef}
+            onPointerMove={handleStageMove}
+            onPointerLeave={handleStageLeave}
+            style={{ transition: 'transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)' }}
+            className="cursor-spotlight col-span-7 bg-[#121619] text-[#F6F3EC] rounded-2xl p-6 border border-[#181C19]/15 shadow-[0_30px_70px_rgba(24,28,25,0.18)] will-change-transform"
+          >
             {/* Stage View Mode Switcher */}
             <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#F6F3EC]/12 mb-5">
               <div className="flex items-center gap-2">
@@ -224,13 +253,18 @@ export default function ProjectShowcaseSection({
             <div ref={stageRef} className="min-h-[430px] flex flex-col justify-between">
               {viewMode === 'plate' && (
                 <figure className="space-y-3">
-                  <div className="rounded-xl overflow-hidden border border-[#F6F3EC]/15 bg-[#0D1114]">
+                  <button
+                    type="button"
+                    data-cursor-label="DEEP DIVE"
+                    onClick={() => onSelectCaseStudy(activeProject)}
+                    className="group/frame block w-full text-left rounded-xl overflow-hidden border border-[#F6F3EC]/15 hover:border-[#C8A27A]/60 bg-[#0D1114] transition-colors duration-300"
+                  >
                     <img
                       src={activeProject.plateImage}
                       alt={`${activeProject.title} studio plate`}
-                      className="w-full aspect-[16/10] object-cover"
+                      className="w-full aspect-[16/10] object-cover transition-transform duration-700 ease-out group-hover/frame:scale-[1.03]"
                     />
-                  </div>
+                  </button>
                   <figcaption className="text-xs text-[#C6BFB2]">
                     Art-directed multi-screen frame preserving authentic unaltered captures from {activeProject.title}.
                   </figcaption>
@@ -239,17 +273,22 @@ export default function ProjectShowcaseSection({
 
               {viewMode === 'screenshots' && activeShot && (
                 <div className="space-y-4">
-                  <div className="rounded-xl overflow-hidden border border-[#F6F3EC]/15 bg-[#0A0D0F] flex items-center justify-center">
+                  <button
+                    type="button"
+                    data-cursor-label="DEEP DIVE"
+                    onClick={() => onSelectCaseStudy(activeProject)}
+                    className="group/frame w-full rounded-xl overflow-hidden border border-[#F6F3EC]/15 hover:border-[#C8A27A]/60 bg-[#0A0D0F] flex items-center justify-center transition-colors duration-300"
+                  >
                     <img
                       src={activeShot.src}
                       alt={activeShot.label}
-                      className={`w-full ${
+                      className={`w-full transition-transform duration-700 ease-out group-hover/frame:scale-[1.025] ${
                         activeShot.kind === 'mobile'
                           ? 'h-[390px] object-contain py-3'
                           : 'aspect-[16/10] object-cover object-top'
                       }`}
                     />
-                  </div>
+                  </button>
 
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="text-xs text-[#D6D0C4]">{activeShot.caption}</div>

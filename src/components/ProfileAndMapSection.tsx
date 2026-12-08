@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 import SystemsTopologyMapCanvas from '../three/SystemsTopologyMapCanvas';
 import { WebGLCapability } from '../hooks/useWebGLCapability';
+import { useSpotlight } from '../hooks/useSpotlight';
 
 interface ProfileAndMapSectionProps {
   cap: WebGLCapability;
@@ -13,6 +14,7 @@ export default function ProfileAndMapSection({ cap, reducedMotion }: ProfileAndM
   const [activeId, setActiveId] = useState(nodes[0].id);
   const activeNode = nodes.find((n) => n.id === activeId) || nodes[0];
   const edu = PORTFOLIO_DATA.profile.education;
+  const { onPointerMove } = useSpotlight();
 
   return (
     <section
@@ -23,11 +25,14 @@ export default function ProfileAndMapSection({ cap, reducedMotion }: ProfileAndM
         {/* Top Row: Authentic Developer Identity & Academic Foundation */}
         <div className="grid grid-cols-12 gap-8 lg:gap-12 items-center pb-16 sm:pb-20 border-b border-[#181C19]/12">
           <div className="col-span-12 md:col-span-4 lg:col-span-3">
-            <div className="relative rounded-2xl overflow-hidden border border-[#9C7B52]/35 bg-[#EDE7DA] shadow-[0_20px_50px_rgba(24,28,25,0.12)] max-w-[280px]">
+            <div
+              data-cursor-label="GHAZIABAD · IN"
+              className="group relative rounded-2xl overflow-hidden border border-[#9C7B52]/35 bg-[#EDE7DA] shadow-[0_20px_50px_rgba(24,28,25,0.12)] max-w-[280px] transition-all duration-500 hover:-translate-y-1 hover:border-[#9C7B52]/75"
+            >
               <img
                 src={PORTFOLIO_DATA.profile.portraitUrl}
                 alt="Dipesh Singh portrait"
-                className="w-full aspect-[4/5] object-cover object-top"
+                className="w-full aspect-[4/5] object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.035]"
               />
               <div className="px-4 py-2.5 bg-[#F6F3EC]/95 border-t border-[#9C7B52]/20 micro-kicker text-[10px] text-[#686258] flex justify-between">
                 <span>GHAZIABAD, IN</span>
@@ -78,7 +83,10 @@ export default function ProfileAndMapSection({ cap, reducedMotion }: ProfileAndM
 
           <div className="grid grid-cols-12 gap-6 lg:gap-10 items-stretch">
             {/* Left Dynamic Telemetry Panel */}
-            <div className="col-span-12 lg:col-span-5 bg-white/80 backdrop-blur-sm rounded-2xl border border-[#9C7B52]/30 p-6 sm:p-8 flex flex-col justify-between shadow-sm">
+            <div
+              onPointerMove={onPointerMove}
+              className="cursor-spotlight col-span-12 lg:col-span-5 bg-white/80 backdrop-blur-sm rounded-2xl border border-[#9C7B52]/30 hover:border-[#9C7B52]/70 p-6 sm:p-8 flex flex-col justify-between shadow-sm transition-colors duration-300"
+            >
               <div>
                 <div className="flex items-center justify-between micro-kicker text-[#9C7B52] mb-3">
                   <span>{activeNode.code}</span>
@@ -125,13 +133,15 @@ export default function ProfileAndMapSection({ cap, reducedMotion }: ProfileAndM
 
             {/* Right Interactive 3D Canvas + Accessible Keyboard Pills */}
             <div className="col-span-12 lg:col-span-7 flex flex-col gap-4">
-              <SystemsTopologyMapCanvas
-                nodes={nodes}
-                activeId={activeId}
-                onSelect={setActiveId}
-                cap={cap}
-                reducedMotion={reducedMotion}
-              />
+              <div data-cursor-label="CLICK NODE" className="rounded-2xl transition-shadow duration-300 hover:shadow-[0_24px_60px_rgba(13,17,20,0.18)]">
+                <SystemsTopologyMapCanvas
+                  nodes={nodes}
+                  activeId={activeId}
+                  onSelect={setActiveId}
+                  cap={cap}
+                  reducedMotion={reducedMotion}
+                />
+              </div>
 
               <div className="flex flex-wrap gap-2" role="tablist" aria-label="System topology nodes">
                 {nodes.map((node) => {

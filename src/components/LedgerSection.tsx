@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { ArrowUpRight, FileDown } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
+import { useSpotlight } from '../hooks/useSpotlight';
 
 export default function LedgerSection() {
   const [selectedOrg, setSelectedOrg] = useState(PORTFOLIO_DATA.openSourceHighlights[0]);
+  const { onPointerMove } = useSpotlight();
 
   return (
     <section
@@ -23,17 +25,24 @@ export default function LedgerSection() {
               </h2>
             </div>
 
-            <div className="rounded-2xl overflow-hidden border border-[#F6F3EC]/15 bg-[#121713] shadow-xl">
+            <div
+              data-cursor-label="LIBRARYFLOW"
+              onPointerMove={onPointerMove}
+              className="group cursor-spotlight rounded-2xl overflow-hidden border border-[#F6F3EC]/15 hover:border-[#C8A27A]/60 bg-[#121713] shadow-xl transition-colors duration-300"
+            >
               <img
                 src="/images/edited/libraryflow-enhanced-plate.webp"
                 alt="LibraryFlow Librarian and Student workspaces"
                 loading="lazy"
-                className="w-full aspect-[16/10] object-cover"
+                className="w-full aspect-[16/10] object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
               />
             </div>
 
             {/* Interactive Upstream PR Spotlight */}
-            <div className="rounded-2xl bg-[#1A221B] border border-[#F6F3EC]/15 p-5 sm:p-6">
+            <div
+              onPointerMove={onPointerMove}
+              className="cursor-spotlight rounded-2xl bg-[#1A221B] border border-[#F6F3EC]/15 hover:border-[#C8A27A]/45 p-5 sm:p-6 transition-colors duration-300"
+            >
               <div className="micro-kicker text-[10px] text-[#D7E26A] mb-3">
                 UPSTREAM PR SPOTLIGHT (26 MERGED ACROSS 12 REPOS)
               </div>
@@ -81,9 +90,10 @@ export default function LedgerSection() {
                 <a
                   key={row.metric}
                   href={row.href}
+                  data-cursor-label="OPEN PROOF"
                   target={row.href.startsWith('http') ? '_blank' : undefined}
                   rel={row.href.startsWith('http') ? 'noreferrer' : undefined}
-                  className="grid grid-cols-12 gap-4 items-baseline py-6 border-b border-[#F6F3EC]/20 transition-opacity duration-300 group-hover/ledger:opacity-35 hover:!opacity-100"
+                  className="group/row grid grid-cols-12 gap-4 items-baseline py-6 border-b border-[#F6F3EC]/20 hover:border-[#D7E26A]/65 transition-all duration-300 group-hover/ledger:opacity-35 hover:!opacity-100 hover:pl-3"
                 >
                   <div className="col-span-4 sm:col-span-3 font-serif italic text-4xl sm:text-5xl text-[#D7E26A] tabular-nums">
                     {row.metric}
@@ -105,6 +115,7 @@ export default function LedgerSection() {
 
             <div className="mt-10 flex flex-wrap items-center gap-4">
               <a
+                data-magnetic
                 href={PORTFOLIO_DATA.profile.resumeUrl}
                 target="_blank"
                 rel="noreferrer"
@@ -114,6 +125,7 @@ export default function LedgerSection() {
                 <span>DOWNLOAD RESUME PDF</span>
               </a>
               <a
+                data-magnetic
                 href={PORTFOLIO_DATA.profile.links.leetcode}
                 target="_blank"
                 rel="noreferrer"

@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import AerialNetworkCanvas from '../three/AerialNetworkCanvas';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 import { WebGLCapability } from '../hooks/useWebGLCapability';
+import { useSpotlight } from '../hooks/useSpotlight';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -15,6 +16,7 @@ interface AerialStackSectionProps {
 export default function AerialStackSection({ cap, reducedMotion }: AerialStackSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const slitRef = useRef<HTMLDivElement>(null);
+  const { onPointerMove } = useSpotlight();
 
   useEffect(() => {
     if (!sectionRef.current || !slitRef.current || reducedMotion) return;
@@ -72,14 +74,19 @@ export default function AerialStackSection({ cap, reducedMotion }: AerialStackSe
             {PORTFOLIO_DATA.stackCategories.map((cat) => (
               <div
                 key={cat.group}
-                className="p-6 border-r border-b border-[#F6F3EC]/15 flex flex-col justify-between"
+                onPointerMove={onPointerMove}
+                className="group cursor-spotlight p-6 border-r border-b border-[#F6F3EC]/15 flex flex-col justify-between transition-colors duration-300 hover:bg-[#141A1F]/85"
               >
-                <div className="micro-kicker text-[11px] text-[#D7E26A] pb-3 border-b border-[#F6F3EC]/12 mb-4">
-                  {cat.group}
+                <div className="micro-kicker text-[11px] text-[#D7E26A] pb-3 border-b border-[#F6F3EC]/12 mb-4 flex items-center justify-between">
+                  <span>{cat.group}</span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#C8A27A]/40 group-hover:bg-[#D7E26A] transition-colors" />
                 </div>
                 <ul className="space-y-2.5 text-sm text-[#EDE7DA]">
                   {cat.items.map((item) => (
-                    <li key={item} className="leading-snug">
+                    <li
+                      key={item}
+                      className="leading-snug transition-all duration-200 hover:text-[#D7E26A] hover:translate-x-1"
+                    >
                       {item}
                     </li>
                   ))}

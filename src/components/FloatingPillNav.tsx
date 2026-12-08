@@ -38,6 +38,7 @@ export default function FloatingPillNav({
         <div className="pointer-events-auto flex items-center justify-between gap-4 sm:gap-10 px-4 sm:px-6 py-2.5 rounded-full bg-[#191E1B]/85 backdrop-blur-xl border border-[#C8A27A]/30 shadow-[0_14px_40px_rgba(0,0,0,0.35)] text-[#F6F3EC] w-full max-w-[340px] sm:max-w-[540px]">
           <button
             type="button"
+            data-magnetic
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
@@ -52,6 +53,7 @@ export default function FloatingPillNav({
 
           <button
             type="button"
+            data-magnetic
             onClick={() => handleLinkClick('hero')}
             aria-label="Scroll to top"
             className="font-serif text-xl sm:text-2xl tracking-tight text-[#C8A27A] hover:text-[#F6F3EC] transition-colors leading-none"
@@ -61,6 +63,7 @@ export default function FloatingPillNav({
 
           <button
             type="button"
+            data-magnetic
             onClick={() => handleLinkClick('contact')}
             className="group inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#C8A27A]/45 hover:border-[#D7E26A] hover:bg-[#D7E26A]/10 micro-kicker text-[11px] transition-all"
           >

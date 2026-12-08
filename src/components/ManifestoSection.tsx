@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Box } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
+import { useSpotlight } from '../hooks/useSpotlight';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -17,6 +18,7 @@ export default function ManifestoSection({ reducedMotion, onExplore3D }: Manifes
   const trackRef = useRef<HTMLDivElement>(null);
   const progressFillRef = useRef<HTMLDivElement>(null);
   const [activeBeat, setActiveBeat] = useState(0);
+  const { onPointerMove } = useSpotlight();
 
   const beats = PORTFOLIO_DATA.manifestoBeats;
 
@@ -150,26 +152,34 @@ export default function ManifestoSection({ reducedMotion, onExplore3D }: Manifes
 
                 {/* Right Polygonal Drifting Authentic Project Screenshots */}
                 <div className="col-span-7 relative h-[430px] flex items-center justify-end">
-                  <figure className="relative w-[68%] aspect-[16/10] clip-poly-a bg-[#121713] shadow-[0_28px_70px_rgba(0,0,0,0.48)] overflow-hidden border border-[#C8A27A]/25">
+                  <figure
+                    data-cursor-label="INSPECT"
+                    onPointerMove={onPointerMove}
+                    className="group cursor-spotlight relative w-[68%] aspect-[16/10] clip-poly-a bg-[#121713] shadow-[0_28px_70px_rgba(0,0,0,0.48)] overflow-hidden border border-[#C8A27A]/25 hover:border-[#D7E26A]/65 transition-colors duration-500"
+                  >
                     <img
                       src={beat.primaryShot}
                       alt={beat.primaryLabel}
                       loading="lazy"
-                      className="w-full h-full object-cover object-top"
+                      className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.035]"
                     />
-                    <figcaption className="absolute bottom-3 right-5 px-3 py-1 rounded-full bg-[#0D1114]/85 backdrop-blur-md micro-kicker text-[10px] text-[#D7E26A]">
+                    <figcaption className="absolute bottom-3 right-5 px-3 py-1 rounded-full bg-[#0D1114]/85 backdrop-blur-md micro-kicker text-[10px] text-[#D7E26A] transition-colors group-hover:bg-[#D7E26A] group-hover:text-[#0D1114]">
                       {beat.primaryLabel}
                     </figcaption>
                   </figure>
 
-                  <figure className="absolute left-4 bottom-2 w-[44%] aspect-[16/10] clip-poly-b bg-[#121713] shadow-[0_24px_55px_rgba(0,0,0,0.55)] overflow-hidden border border-[#F6F3EC]/20">
+                  <figure
+                    data-cursor-label="PREVIEW"
+                    onPointerMove={onPointerMove}
+                    className="group cursor-spotlight absolute left-4 bottom-2 w-[44%] aspect-[16/10] clip-poly-b bg-[#121713] shadow-[0_24px_55px_rgba(0,0,0,0.55)] overflow-hidden border border-[#F6F3EC]/20 hover:border-[#C8A27A]/70 transition-all duration-500 hover:-translate-y-1.5"
+                  >
                     <img
                       src={beat.secondaryShot}
                       alt={beat.secondaryLabel}
                       loading="lazy"
-                      className="w-full h-full object-cover object-top"
+                      className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                     />
-                    <figcaption className="absolute bottom-2.5 left-4 px-2.5 py-0.5 rounded-full bg-[#0D1114]/85 backdrop-blur-md micro-kicker text-[9px] text-[#F6F3EC]">
+                    <figcaption className="absolute bottom-2.5 left-4 px-2.5 py-0.5 rounded-full bg-[#0D1114]/85 backdrop-blur-md micro-kicker text-[9px] text-[#F6F3EC] transition-colors group-hover:text-[#D7E26A]">
                       {beat.secondaryLabel}
                     </figcaption>
                   </figure>
@@ -196,6 +206,7 @@ export default function ManifestoSection({ reducedMotion, onExplore3D }: Manifes
 
           <button
             type="button"
+            data-magnetic
             onClick={onExplore3D}
             className="group inline-flex items-center gap-3 px-5 py-2.5 rounded-full border border-[#F4F1E8]/40 hover:border-[#D7E26A] hover:bg-[#D7E26A]/10 micro-kicker text-[11px] transition-all"
           >

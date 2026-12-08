@@ -108,6 +108,47 @@ body {
   background-size: 100% 1px;
 }
 
+/* Cursor-tracked architectural spotlight sheen */
+.cursor-spotlight {
+  position: relative;
+}
+
+.cursor-spotlight::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s var(--ease-architect);
+  background: radial-gradient(
+    460px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(200, 162, 122, 0.14),
+    rgba(215, 226, 106, 0.05) 36%,
+    transparent 68%
+  );
+  z-index: 2;
+}
+
+.cursor-spotlight:hover::after {
+  opacity: 1;
+}
+
+/* Subtle spring transition reset for magnetic targets */
+[data-magnetic] {
+  transition:
+    transform 0.32s var(--ease-architect),
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+  will-change: transform;
+}
+
+/* Press feedback on architectural reticle */
+.arch-cursor-ring[data-pressed='true'] > div {
+  transform: translate(-50%, -50%) scale(0.84);
+}
+
 /* Dappled optical light texture overlay for Moss Olive manifesto */
 .canopy-light-overlay {
   background-image:

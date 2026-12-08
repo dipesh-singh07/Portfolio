@@ -150,12 +150,15 @@ export default function FooterSection({ onNavigate, reducedMotion }: FooterSecti
               <div className="flex flex-wrap items-center gap-4 pt-1">
                 <button
                   type="submit"
+                  data-magnetic
                   className="arch-link micro-kicker text-[11px] text-[#161A18] font-medium"
                 >
                   {submitted ? 'MAIL COMPOSER OPENED ->' : "LET'S BEGIN ->"}
                 </button>
                 <button
                   type="button"
+                  data-magnetic
+                  data-cursor-label={copied ? 'COPIED' : 'COPY EMAIL'}
                   onClick={handleCopyEmail}
                   className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[#161A18]/25 hover:border-[#161A18] micro-kicker text-[10px] max-w-full break-all text-left transition-colors"
                 >
