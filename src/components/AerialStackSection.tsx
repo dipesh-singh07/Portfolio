@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import AerialNetworkCanvas from '../three/AerialNetworkCanvas';
+import PhysicsStackArena from './PhysicsStackArena';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 import { WebGLCapability } from '../hooks/useWebGLCapability';
 import { useSpotlight } from '../hooks/useSpotlight';
@@ -69,7 +70,9 @@ export default function AerialStackSection({ cap, reducedMotion }: AerialStackSe
           </p>
         </div>
 
-        <div className="section-container relative z-10 mt-14">
+        <div className="section-container relative z-10 mt-12">
+          <PhysicsStackArena reducedMotion={reducedMotion} />
+
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-[#F6F3EC]/15 bg-[#0D1114]/75 backdrop-blur-md">
             {PORTFOLIO_DATA.stackCategories.map((cat) => (
               <div

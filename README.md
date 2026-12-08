@@ -51,7 +51,12 @@ npm run preview   # Previews production build on http://localhost:4173
 - [Animation Inventory](research/animation-inventory.md)
 - [Project & Repo Audit](research/project-audit.md)
 - [Verified Content Inventory](research/content-inventory.md)
+- [Chapter Structure](documentation/chapter-structure.md)
 - [Design System](documentation/design-system.md)
 - [Technical Architecture](documentation/technical-architecture.md)
+- [Animation & Interaction Architecture](documentation/animation-architecture.md)
+- [Project Attribution](documentation/project-attribution.md)
 - [Performance & QA Report](documentation/performance-report.md)
+- [Responsive & Motion Testing](documentation/responsive-testing.md)
+- [Implementation Progress](documentation/implementation-progress.md)
 - `assets/`: Untouched original project captures (`47` files across 8 projects + portrait + resume PDF) and `9` non-destructive studio plates in `assets/edited/`.

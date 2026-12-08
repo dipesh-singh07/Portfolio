@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ArrowUpRight, ChevronDown, ExternalLink, Github, Layers } from 'lucide-react';
 import { PORTFOLIO_DATA, ProjectItem } from '../data/portfolioData';
 import { useSpotlight } from '../hooks/useSpotlight';
+import ProjectDepthDeck from './ProjectDepthDeck';
 
 interface ProjectShowcaseSectionProps {
   onSelectCaseStudy: (project: ProjectItem) => void;
@@ -18,6 +19,7 @@ export default function ProjectShowcaseSection({
     (p) => filter === 'All' || p.category === filter
   );
   const [activeId, setActiveId] = useState<string>(PORTFOLIO_DATA.projects[0].id);
+  const [studioLayout, setStudioLayout] = useState<'split' | 'deck'>('split');
   const [viewMode, setViewMode] = useState<'plate' | 'screenshots' | 'architecture'>('screenshots');
   const [shotIndex, setShotIndex] = useState(0);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -86,7 +88,7 @@ export default function ProjectShowcaseSection({
             </h2>
           </div>
 
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter projects by category">
+          <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter projects by category">
             {categories.map((cat) => {
               const selected = filter === cat;
               return (
@@ -110,10 +112,44 @@ export default function ProjectShowcaseSection({
                 </button>
               );
             })}
+
+            <div className="hidden lg:inline-flex items-center ml-2 p-1 rounded-full border border-[#9C7B52]/35 bg-white/70">
+              <button
+                type="button"
+                onClick={() => setStudioLayout('split')}
+                className={`px-3 py-1 rounded-full micro-kicker text-[10px] transition-colors ${
+                  studioLayout === 'split'
+                    ? 'bg-[#9C7B52] text-white'
+                    : 'text-[#58534A] hover:text-[#181C19]'
+                }`}
+              >
+                SPLIT STUDIO
+              </button>
+              <button
+                type="button"
+                onClick={() => setStudioLayout('deck')}
+                className={`px-3 py-1 rounded-full micro-kicker text-[10px] transition-colors ${
+                  studioLayout === 'deck'
+                    ? 'bg-[#9C7B52] text-white'
+                    : 'text-[#58534A] hover:text-[#181C19]'
+                }`}
+              >
+                3D DEPTH DECK
+              </button>
+            </div>
           </div>
         </div>
 
-        {/* Desktop 50/50 Belgrade-Inspired Split Studio (Italic Serif Active State) */}
+        {/* Desktop 3D Perspective Depth Carousel OR 50/50 Belgrade-Inspired Split Studio */}
+        {studioLayout === 'deck' ? (
+          <ProjectDepthDeck
+            projects={projects}
+            activeId={activeProject.id}
+            onSelectId={setActiveId}
+            onSelectCaseStudy={onSelectCaseStudy}
+            reducedMotion={reducedMotion}
+          />
+        ) : (
         <div className="hidden lg:grid grid-cols-12 gap-10 pt-10 items-start">
           {/* Left Selector List */}
           <div className="col-span-5 flex flex-col justify-between">
@@ -341,6 +377,7 @@ export default function ProjectShowcaseSection({
             </div>
           </div>
         </div>
+        )}
 
         {/* Mobile & Tablet Clean Accordion View (Matching Reference Mobile Adaptation) */}
         <div className="lg:hidden divide-y divide-[#181C19]/15 pt-4">

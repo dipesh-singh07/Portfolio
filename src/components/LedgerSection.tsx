@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ArrowUpRight, FileDown } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 import { useSpotlight } from '../hooks/useSpotlight';
+import OrbitalTimelineDial from './OrbitalTimelineDial';
 
 export default function LedgerSection() {
   const [selectedOrg, setSelectedOrg] = useState(PORTFOLIO_DATA.openSourceHighlights[0]);
@@ -14,7 +15,7 @@ export default function LedgerSection() {
     >
       <div className="section-container">
         <div className="grid grid-cols-12 gap-8 lg:gap-12 items-start">
-          {/* Left Column: Authentic Featured Engineering Plate + OSS PR Inspector */}
+          {/* Left Column: Authentic Featured Engineering Plate + Orbital Dial + OSS PR Inspector */}
           <div className="col-span-12 lg:col-span-5 space-y-6">
             <div>
               <div className="micro-kicker text-[#D7E26A] mb-2">
@@ -24,6 +25,8 @@ export default function LedgerSection() {
                 Open Source, Algorithms &amp; <span className="italic text-[#C8A27A]">Credentials.</span>
               </h2>
             </div>
+
+            <OrbitalTimelineDial />
 
             <div
               data-cursor-label="LIBRARYFLOW"

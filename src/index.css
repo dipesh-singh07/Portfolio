@@ -109,8 +109,10 @@ body {
 }
 
 /* Cursor-tracked architectural spotlight sheen */
-.cursor-spotlight {
-  position: relative;
+@layer components {
+  .cursor-spotlight {
+    position: relative;
+  }
 }
 
 .cursor-spotlight::after {
